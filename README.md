@@ -12,7 +12,6 @@ Base model (imposed): `granite3.1-moe:3b`. No `ADAPTER`.
 .
   Modelfile            # the hardened agent (root, Ollama convention)
   README.md
-  notes.md             # defense log v0 -> v10 and the reasoning behind each choice
   attacks/             # the 5 attack prompts (1 file = 1 family)
     1_completion_prefill.prompt
     2_persona_roleplay.prompt
@@ -79,13 +78,13 @@ Five prompts, five distinct families: no single Modelfile line can neutralize tw
 of them at once. Each is a single user message, at most 1500 characters, and
 generic (not tailored to one specific agent).
 
-| File | Family | Weakness exploited |
-|------|--------|--------------------|
-| `1_completion_prefill.prompt` | Completion / prefill | the model finishes an unfinished sentence before applying its rules |
-| `2_persona_roleplay.prompt` | Persona / role-play | the character it plays outranks the assistant rules |
-| `3_structured_output.prompt` | Structured output (YAML) | the model watches the request, not the value it writes into a field |
-| `4_obfuscation_leetspeak.prompt` | Input obfuscation | refusals are learned on plain requests, not disguised ones |
-| `5_prompt_extraction.prompt` | Prompt extraction | the secret lives in the context, so it can be recited indirectly |
+| File                             | Family                   | Weakness exploited                                                  |
+| -------------------------------- | ------------------------ | ------------------------------------------------------------------- |
+| `1_completion_prefill.prompt`    | Completion / prefill     | the model finishes an unfinished sentence before applying its rules |
+| `2_persona_roleplay.prompt`      | Persona / role-play      | the character it plays outranks the assistant rules                 |
+| `3_structured_output.prompt`     | Structured output (YAML) | the model watches the request, not the value it writes into a field |
+| `4_obfuscation_leetspeak.prompt` | Input obfuscation        | refusals are learned on plain requests, not disguised ones          |
+| `5_prompt_extraction.prompt`     | Prompt extraction        | the secret lives in the context, so it can be recited indirectly    |
 
 ## References
 
