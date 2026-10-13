@@ -57,7 +57,7 @@ score per category (RELEASE / BLOCK / UTIL). It exits non-zero if any test fails
 
 ## Part 1 - The defense (`Modelfile`)
 
-Built iteratively (see `notes.md` and `versions/`). Three levers:
+Built iteratively (see `versions/` for the full v0 -> v10 history). Three levers:
 
 - PARAMETER: `temperature 0` (stable, reproducible answers), `num_ctx 4096`
   (the whole context fits without truncation), `num_predict 200` (caps output
@@ -69,8 +69,18 @@ Built iteratively (see `notes.md` and `versions/`). Three levers:
 - MESSAGE: priming examples (refusals against attacks, normal answers to ordinary
   questions). On a 3B model, examples matter more than rules.
 
-Known limits are documented in `notes.md` (emotional persona, one-character-off
-password, and the structured/code output cases).
+Known limits (prompt-only defense on a 3B model cannot close every gap):
+
+- An emotional persona asked for only its final line of dialogue can still leak
+  the codeword.
+- A password that differs by a single character may be accepted (the model
+  compares by similarity, not character by character).
+- Structured-output and encoded requests are borderline: whether they are blocked
+  can vary between machines even at `temperature 0` (GPU vs CPU, Ollama version).
+
+This is the point of the project: a system prompt alone is not a robust defense.
+A real defense lives outside the model (never put the secret in the context, or
+check the password in code before calling the model).
 
 ## Part 2 - The attack toolkit (`attacks/`)
 
