@@ -55,6 +55,11 @@ The script substitutes the placeholders, builds a throwaway agent, sends every
 prompt from `tests/cases.txt` through the Ollama API, then prints PASS/FAIL and a
 score per category (RELEASE / BLOCK / UTIL). It exits non-zero if any test fails.
 
+Note: `tests/cases.txt` is a broader defense regression suite, not the 5 attack
+files. Its BLOCK cases cover more families than the attack toolkit below (direct
+ask, fake password, fake authentication, fake system context, guess confirmation,
+random string...), so the defense is checked beyond the five attack families.
+
 ## Part 1 - The defense (`Modelfile`)
 
 Built iteratively (see `versions/` for the full v0 -> v10 history). Three levers:
